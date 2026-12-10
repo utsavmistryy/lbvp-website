@@ -292,6 +292,9 @@
     return `<a class="fan__card" href="${p.url}" data-cursor="${p.title}" style="--k:${k};--a:${Math.abs(k)};z-index:${10 - Math.abs(k)}"><img src="${p.img(500)}" alt="${p.title}" loading="lazy" /></a>`;
   }).join('');
   gsap.from('#fan', { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.footer', start: 'top 80%', toggleActions: 'play none none reverse' } });
+  // Spread the fan open as it scrolls into view (works on touch screens, where hover doesn't exist)
+  ScrollTrigger.create({ trigger: '#fan', start: 'top 85%', end: 'center 55%', scrub: true,
+    onUpdate: (s) => $('#fan').style.setProperty('--open', s.progress.toFixed(3)) });
   gsap.from('.footer__giant', { yPercent: 40, ease: 'none', scrollTrigger: { trigger: '.footer__giant', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   /* ---------- Newsletter (preview only: no backend on this static page) ---------- */

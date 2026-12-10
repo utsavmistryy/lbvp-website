@@ -292,7 +292,13 @@
     if (!hasGsap || reduce) return;
     const fan = $('#fan', root);
     const kills = [];
-    if (fan) kills.push(gsap.from(fan, { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%', toggleActions: 'play none none reverse' } }));
+    if (fan) {
+      kills.push(gsap.from(fan, { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%', toggleActions: 'play none none reverse' } }));
+      // Spread the fan open as it scrolls into view (works on touch screens, where hover doesn't exist)
+      const st = ScrollTrigger.create({ trigger: fan, start: 'top 85%', end: 'center 55%', scrub: true,
+        onUpdate: (s) => fan.style.setProperty('--open', s.progress.toFixed(3)) });
+      kills.push({ kill: () => st.kill() });
+    }
     const giant = $('.footer__giant', root);
     if (giant) kills.push(gsap.from(giant, { yPercent: 40, ease: 'none', scrollTrigger: { trigger: giant, start: 'top bottom', end: 'bottom bottom', scrub: true } }));
     return () => kills.forEach((k) => { k.scrollTrigger && k.scrollTrigger.kill(); k.kill(); });
