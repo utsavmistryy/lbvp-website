@@ -44,6 +44,29 @@
     $$('#menu a').forEach((a) => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); lockScroll(false); }));
   }
 
+  /* ---------------- Announcement bar, scroll progress, magnetic buttons ---------------- */
+  const at = $('[data-announce]');
+  if (at) {
+    at.innerHTML += at.innerHTML;
+    if (hasGsap && !reduce) gsap.to(at, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
+  }
+  const onScrollY = () => document.body.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScrollY, { passive: true }); onScrollY();
+  if (hasGsap && !design) {
+    const prog = document.createElement('i'); prog.className = 'progress'; document.body.appendChild(prog);
+    gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+  }
+  if (hasGsap && !isTouch && !reduce) {
+    document.addEventListener('mousemove', (e) => {
+      const b = e.target.closest('.btn, .cta__pill');
+      if (!b) return;
+      if (!b._mag) b._mag = { x: gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3' }), y: gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3' }) };
+      const r = b.getBoundingClientRect();
+      b._mag.x((e.clientX - r.left - r.width / 2) * 0.25); b._mag.y((e.clientY - r.top - r.height / 2) * 0.35);
+    });
+    document.addEventListener('mouseout', (e) => { const b = e.target.closest('.btn, .cta__pill'); if (b && b._mag && !b.contains(e.relatedTarget)) { b._mag.x(0); b._mag.y(0); } });
+  }
+
   /* ---------------- Section initialisers ---------------- */
   const inits = {};
   const cleanups = new Map();
@@ -271,6 +294,12 @@
     return () => tw && tw.scrollTrigger && tw.scrollTrigger.kill();
   };
 
+  inits.perks = (root) => {
+    if (!hasGsap || reduce) return;
+    const t = gsap.from($$('.perks__list li', root), { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%' } });
+    return () => { t.scrollTrigger?.kill(); t.kill(); };
+  };
+
   inits.cta = (root) => {
     if (!hasGsap || reduce) return;
     const stickers = $$('.sticker', root);
@@ -396,6 +425,23 @@
     const opener = e.target.closest('[data-cart-open]');
     if (opener && drawer && !document.body.classList.contains('template-cart')) { e.preventDefault(); openDrawer(); return; }
     if (e.target.closest('[data-cart-close]')) { closeDrawer(); return; }
+    const quick = e.target.closest('[data-quick-add]');
+    if (quick) {
+      e.preventDefault();
+      if (quick.classList.contains('is-busy')) return;
+      quick.classList.add('is-busy');
+      try {
+        const res = await fetch(cfg.routes.cart_add_url + '.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: +quick.dataset.quickAdd, quantity: 1 }] }),
+        });
+        if (!res.ok) throw new Error((await res.json()).description || 'Error');
+        if (settingsDrawer()) { await refreshCart(true); quick.classList.add('is-added'); setTimeout(() => quick.classList.remove('is-added'), 1600); }
+        else location.href = cfg.routes.cart_url;
+      } catch (err) { quick.title = err.message; quick.classList.add('is-error'); setTimeout(() => quick.classList.remove('is-error'), 2000); }
+      quick.classList.remove('is-busy');
+      return;
+    }
     const change = e.target.closest('[data-line-change]');
     if (change) {
       e.preventDefault();

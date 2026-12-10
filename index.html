@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=61017af" />
+  <link rel="stylesheet" href="css/style.css?v=2612102048" />
 </head>
 <body class="is-loading">
 
@@ -26,6 +26,16 @@
   <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
   <div class="preview" id="preview"><img alt="" /></div>
 
+  <!-- ============ ANNOUNCEMENT ============ -->
+  <div class="announce" id="announce" role="region" aria-label="Announcements">
+    <div class="announce__track" id="announceTrack">
+      <span>New drop — <em>Mirchi, Heat Wave &amp; 911 Turbo</em> are live</span><i>✶</i>
+      <span>Unisex shirts, cut in a relaxed fit</span><i>✶</i>
+      <span>Made in Surat, India</span><i>✶</i>
+      <span>Wide-leg trousers in sizes 28–36</span><i>✶</i>
+    </div>
+  </div>
+
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
     <a href="#top" class="header__logo" aria-label="LBVP home">
@@ -38,15 +48,16 @@
       <a href="https://www.labelbyvp.com/collections/on-sale" data-hover>On Sale</a>
       <a href="https://www.labelbyvp.com/cart" class="header__cta" data-hover>Cart <span class="header__dot"></span></a>
     </nav>
-    <button class="header__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    <button class="header__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
 
-  <div class="menu" id="menu">
+  <div class="menu" id="menu" aria-hidden="true">
     <a href="https://www.labelbyvp.com/collections/frontpage">Shirts</a>
     <a href="https://www.labelbyvp.com/collections/pants">Pants</a>
     <a href="https://www.labelbyvp.com/collections/made-on-order"><em>Made</em> On Order</a>
     <a href="https://www.labelbyvp.com/collections/on-sale">On Sale</a>
     <a href="https://www.labelbyvp.com/cart">Cart</a>
+    <p class="menu__foot"><a href="https://www.instagram.com/labelbyvp" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/917045632121">WhatsApp ↗</a></p>
   </div>
 
   <!-- ============ TOP STRIP ============ -->
@@ -86,30 +97,35 @@
           <a href="https://www.labelbyvp.com/collections/frontpage" data-preview="mirchi,heat-wave,69">
             <span class="cats__num">(01)</span>
             <span class="cats__title">Printed <em>Shirts</em></span>
+            <span class="cats__meta">31 styles <b>→</b></span>
           </a>
         </li>
         <li class="cats__row" style="--i:1">
           <a href="https://www.labelbyvp.com/collections/pants" data-preview="noir-classic-trouser-9hnag,classic-white-trouser,espresso-ease-trouser-nioqo">
             <span class="cats__num">(02)</span>
             <span class="cats__title"><u>Trousers</u></span>
+            <span class="cats__meta">10 styles <b>→</b></span>
           </a>
         </li>
         <li class="cats__row" style="--i:2">
           <a href="https://www.labelbyvp.com/collections/made-on-order" data-preview="classic-grey-trouser,noir-classic-trouser-9hnag">
             <span class="cats__num">(03)</span>
             <span class="cats__title">Made on <em>Order</em></span>
+            <span class="cats__meta">6 styles <b>→</b></span>
           </a>
         </li>
         <li class="cats__row" style="--i:3">
           <a href="https://www.labelbyvp.com/collections/frontpage" data-preview="breeze,pebble,kat-kat-1">
             <span class="cats__num">(04)</span>
             <span class="cats__title">New <em>Arrivals</em></span>
+            <span class="cats__meta">Latest drop <b>→</b></span>
           </a>
         </li>
         <li class="cats__row" style="--i:4">
           <a href="https://www.labelbyvp.com/collections/on-sale" data-preview="moonflower,juicebox,botanical">
             <span class="cats__num">(05)</span>
             <span class="cats__title">On <u>Sale</u></span>
+            <span class="cats__meta">Up to 33% off <b>→</b></span>
           </a>
         </li>
       </ul>
@@ -165,6 +181,17 @@
       <div class="shop__more">
         <a href="https://www.labelbyvp.com/collections/all" class="btn btn--dark" data-hover><span class="btn__dot"></span><span>View everything</span></a>
       </div>
+    </section>
+
+    <!-- ============ WHY LBVP ============ -->
+    <section class="perks" id="perks">
+      <p class="label">[ Why LBVP ]</p>
+      <ul class="perks__list">
+        <li><span class="perks__num">01</span><h3>Relaxed, <em>unisex</em> fit</h3><p>Every shirt is cut roomy and made to be worn by anyone.</p></li>
+        <li><span class="perks__num">02</span><h3>Made in <em>Surat</em></h3><p>A Surat-born label, headquartered in Katargam.</p></li>
+        <li><span class="perks__num">03</span><h3>Made on <em>order</em></h3><p>Selected pieces are made after you order, just for you.</p></li>
+        <li><span class="perks__num">04</span><h3>Secure <em>checkout</em></h3><p>Pay safely through Shopify and <a href="https://www.labelbyvp.com/apps/trackingmore">track your order</a> anytime.</p></li>
+      </ul>
     </section>
 
     <!-- ============ CTA ============ -->
@@ -227,7 +254,7 @@
         <a href="https://www.labelbyvp.com/collections/pants">Pants</a>
         <a href="https://www.labelbyvp.com/collections/made-on-order">Made On Order</a>
         <a href="https://www.labelbyvp.com/collections/on-sale">On Sale</a>
-        <a href="https://www.labelbyvp.com/apps/track-order">Track Your Order</a>
+        <a href="https://www.labelbyvp.com/apps/trackingmore">Track Your Order</a>
       </div>
       <div>
         <p class="label">Legal</p>
@@ -235,6 +262,7 @@
         <a href="https://www.labelbyvp.com/policies/shipping-policy">Shipping Policy</a>
         <a href="https://www.labelbyvp.com/policies/refund-policy">Refund Policy</a>
         <a href="https://www.labelbyvp.com/policies/privacy-policy">Privacy Policy</a>
+        <a href="https://www.labelbyvp.com/policies/contact-information">Contact</a>
       </div>
       <div>
         <p class="label">Headquarters</p>
@@ -247,6 +275,7 @@
     <div class="footer__bottom">
       <span>© 2026, LBVP</span>
       <span>Shirts with a point of view</span>
+      <a href="#top" class="footer__top">Back to top ↑</a>
     </div>
     <div class="footer__giant" aria-hidden="true">LBVP</div>
   </footer>
@@ -254,7 +283,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="js/data.js?v=61017af"></script>
-  <script src="js/main.js?v=61017af"></script>
+  <script src="js/data.js?v=2612102048"></script>
+  <script src="js/main.js?v=2612102048"></script>
 </body>
 </html>

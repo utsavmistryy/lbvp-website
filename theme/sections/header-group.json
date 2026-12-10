@@ -10,9 +10,13 @@
         "menu": "main-menu",
         "show_strip": true,
         "strip_left": "Shirts. Trousers.\nAttitude.",
-        "strip_center": "[ Made in Surat, India ]"
+        "strip_center": "[ Made in Surat, India ]",
+        "show_announce": true,
+        "announce_text": "New drop — Mirchi, Heat Wave & 911 Turbo are live\nUnisex shirts, cut in a relaxed fit\nMade in Surat, India\nWide-leg trousers in sizes 28–36"
       }
     }
   },
-  "order": ["header"]
+  "order": [
+    "header"
+  ]
 }

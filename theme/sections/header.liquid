@@ -1,3 +1,11 @@
+{%- if section.settings.show_announce and section.settings.announce_text != blank -%}
+  {%- assign msgs = section.settings.announce_text | newline_to_br | split: '<br />' -%}
+  <div class="announce" role="region" aria-label="{{ 'general.announcements' | t }}">
+    <div class="announce__track" data-announce>
+      {%- for m in msgs -%}{%- assign t = m | strip -%}{%- if t != blank -%}<span>{{ t }}</span><i>✶</i>{%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
 <header class="header" id="header">
   <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
     {%- if section.settings.logo != blank -%}
@@ -31,6 +39,12 @@
   {%- if shop.customer_accounts_enabled -%}
     <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
   {%- endif -%}
+  {%- if settings.social_instagram != blank or settings.social_whatsapp != blank -%}
+    <p class="menu__foot">
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram ↗</a>{%- endif -%}
+      {%- if settings.social_whatsapp != blank -%}<a href="{{ settings.social_whatsapp }}" target="_blank" rel="noopener">WhatsApp ↗</a>{%- endif -%}
+    </p>
+  {%- endif -%}
 </div>
 
 {%- if section.settings.show_strip and template.name == 'index' -%}
@@ -52,6 +66,9 @@
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown in white over a blend effect; a dark logo on a transparent background works best." },
     { "type": "range", "id": "logo_height", "label": "Logo height", "min": 14, "max": 48, "step": 1, "unit": "px", "default": 22 },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Announcement bar" },
+    { "type": "checkbox", "id": "show_announce", "label": "Show announcement bar", "default": true },
+    { "type": "textarea", "id": "announce_text", "label": "Messages", "info": "One message per line. They scroll in a loop and hide once the visitor scrolls.", "default": "New drop is live\nUnisex shirts, cut in a relaxed fit\nMade in Surat, India" },
     { "type": "header", "content": "Homepage info strip" },
     { "type": "checkbox", "id": "show_strip", "label": "Show strip after hero", "default": true },
     { "type": "textarea", "id": "strip_left", "label": "Left text", "default": "Shirts. Trousers.\nAttitude." },

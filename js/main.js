@@ -260,9 +260,23 @@
     : p.tag === 'Best Seller' ? '<span class="card__badge card__badge--best">Best seller</span>' : '';
   const render = (filter) => {
     const list = PRODUCTS.filter((p) => p.tag === filter || (filter === 'Sale' && p.compare && p.compare > p.price && p.tag !== 'Trouser')).slice(0, 8);
-    grid.innerHTML = list.map((p) => `<a class="card" href="${p.url}" data-cursor="View">
-      <div class="card__media">${badge(p)}<img src="${p.img(600)}" alt="${p.title}" loading="lazy" /><img src="${p.img2(600)}" alt="" loading="lazy" /></div>
-      <div class="card__row"><span class="card__title">${p.title}</span><span class="card__price">${p.compare && p.compare > p.price ? `<s>${rs(p.compare)}</s>` : ''}${rs(p.price)}</span></div></a>`).join('');
+    grid.innerHTML = list.map((p) => {
+      const inStock = p.sizes.filter((z) => z.ok);
+      const meta = [p.sleeve, p.tag === 'Trouser' ? 'Wide leg' : 'Relaxed fit'].filter(Boolean).join(' · ');
+      const note = inStock.length === 0 ? '<span class="card__note">Sold out</span>'
+        : inStock.length === 1 && p.sizes.length > 1 ? `<span class="card__note">Only ${inStock[0].label} left</span>` : '';
+      const sizes = p.sizes.map((z) => z.ok
+        ? `<a href="${addUrl(z.id)}" class="card__size" aria-label="Add ${p.title}, size ${z.label}, to bag">${z.label}</a>`
+        : `<span class="card__size is-out" aria-label="Size ${z.label} sold out">${z.label}</span>`).join('');
+      return `<article class="card">
+      <a class="card__link" href="${p.url}" data-cursor="View">
+        <div class="card__media">${badge(p)}<img src="${p.img(600)}" alt="${p.title}" loading="lazy" /><img src="${p.img2(600)}" alt="" loading="lazy" /></div>
+        <div class="card__row"><span class="card__title">${p.title}</span><span class="card__price">${p.compare && p.compare > p.price ? `<s>${rs(p.compare)}</s>` : ''}${rs(p.price)}</span></div>
+        <div class="card__sub"><span>${meta}</span>${note}</div>
+      </a>
+      ${inStock.length ? `<div class="card__quick"><span class="card__quick-label">Quick add</span>${sizes}</div>` : ''}
+    </article>`;
+    }).join('');
     gsap.from($$('.card', grid), { y: 40, opacity: 0, duration: 0.9, stagger: 0.05, ease: 'expo.out' });
     ScrollTrigger.refresh();
   };
@@ -303,12 +317,37 @@
     $('.news__copy', f).innerHTML = '<strong>Preview only</strong><br />Sign-up goes live with the Shopify theme.';
   }));
 
+  /* ---------- Announcement bar ---------- */
+  const at = $('#announceTrack');
+  at.innerHTML += at.innerHTML;
+  gsap.to(at, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
+  ScrollTrigger.create({ start: 40, end: 'max', onToggle: (s) => document.body.classList.toggle('is-scrolled', s.isActive) });
+
+  /* ---------- Scroll progress (thin line at the top) ---------- */
+  const prog = document.createElement('i'); prog.className = 'progress'; document.body.appendChild(prog);
+  gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+  /* ---------- Magnetic buttons (desktop) ---------- */
+  if (!isTouch && !reduce) {
+    $$('.btn, .cta__pill, .footer__top').forEach((b) => {
+      const mx = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3' }), my = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3' });
+      b.addEventListener('mousemove', (e) => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * 0.25); my((e.clientY - r.top - r.height / 2) * 0.35); });
+      b.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
+  }
+
+  /* ---------- Perks ---------- */
+  gsap.from('.perks__list li', { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '#perks', start: 'top 80%' } });
+
   /* ---------- Mobile menu ---------- */
-  $('#burger').addEventListener('click', () => {
-    const open = document.body.classList.toggle('menu-open');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    $('#burger').setAttribute('aria-expanded', open); $('#menu').setAttribute('aria-hidden', !open);
     open ? lenis.stop() : lenis.start();
-  });
-  $$('#menu a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+  };
+  $('#burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false); });
 
   if (reduce) { lenis.destroy(); }
 })();

@@ -1,35 +1,63 @@
 {%- comment -%}
-  Product card with hover image swap.
+  Product card with hover image swap and quick add (one button per size).
   Accepts: product (required), sizes (optional), lazy (optional, default true)
 {%- endcomment -%}
 {%- liquid
   assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
   assign v = product.selected_or_first_available_variant
   assign tags = product.tags | join: ',' | downcase
+  assign in_stock = product.variants | where: 'available' | size
+  assign one_option = false
+  if product.options.size == 1 and product.has_only_default_variant == false
+    assign one_option = true
+  endif
 -%}
-<a class="card" href="{{ product.url }}" data-cursor="{{ 'products.product.view' | t }}">
-  <div class="card__media">
-    {%- if product.available == false -%}
-      <span class="card__badge card__badge--out">{{ 'products.product.sold_out' | t }}</span>
-    {%- elsif v.compare_at_price > v.price -%}
-      {%- assign off = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
-      <span class="card__badge">−{{ off }}%</span>
-    {%- elsif tags contains 'new arrival' -%}
-      <span class="card__badge card__badge--new">{{ 'products.product.new' | t }}</span>
-    {%- elsif tags contains 'best seller' -%}
-      <span class="card__badge card__badge--best">{{ 'products.product.best_seller' | t }}</span>
-    {%- endif -%}
-    {%- if product.featured_media -%}
-      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: product.title }}
-      {%- if product.media.size > 1 -%}
-        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: '' }}
+<article class="card">
+  <a class="card__link" href="{{ product.url }}" data-cursor="{{ 'products.product.view' | t }}">
+    <div class="card__media">
+      {%- if product.available == false -%}
+        <span class="card__badge card__badge--out">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif v.compare_at_price > v.price -%}
+        {%- assign off = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
+        <span class="card__badge">−{{ off }}%</span>
+      {%- elsif tags contains 'new arrival' -%}
+        <span class="card__badge card__badge--new">{{ 'products.product.new' | t }}</span>
+      {%- elsif tags contains 'best seller' -%}
+        <span class="card__badge card__badge--best">{{ 'products.product.best_seller' | t }}</span>
       {%- endif -%}
-    {%- else -%}
-      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: product.title }}
+        {%- if product.media.size > 1 -%}
+          {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    <div class="card__row">
+      <span class="card__title">{{ product.title | escape }}</span>
+      <span class="card__price">{% render 'price', product: product %}</span>
+    </div>
+    {%- if product.type != blank or in_stock == 1 -%}
+      <div class="card__sub">
+        <span>{{ product.type | escape }}</span>
+        {%- if in_stock == 1 and product.variants.size > 1 and one_option -%}
+          {%- assign last = product.variants | where: 'available' | first -%}
+          <span class="card__note">{{ 'products.product.only_left' | t: size: last.title }}</span>
+        {%- endif -%}
+      </div>
     {%- endif -%}
-  </div>
-  <div class="card__row">
-    <span class="card__title">{{ product.title | escape }}</span>
-    <span class="card__price">{% render 'price', product: product %}</span>
-  </div>
-</a>
+  </a>
+  {%- if one_option and product.available -%}
+    <div class="card__quick">
+      <span class="card__quick-label">{{ 'products.product.quick_add' | t }}</span>
+      {%- for variant in product.variants -%}
+        {%- if variant.available -%}
+          <button type="button" class="card__size" data-quick-add="{{ variant.id }}" aria-label="{{ 'products.product.add_size' | t: title: product.title, size: variant.title | escape }}">{{ variant.title | escape }}</button>
+        {%- else -%}
+          <span class="card__size is-out" aria-label="{{ 'products.product.size_sold_out' | t: size: variant.title | escape }}">{{ variant.title | escape }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</article>

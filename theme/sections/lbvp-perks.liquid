@@ -1,0 +1,44 @@
+<section class="perks" data-section-type="perks" data-section-id="{{ section.id }}">
+  {%- if section.settings.label != blank -%}<p class="label">{{ section.settings.label | escape }}</p>{%- endif -%}
+  <ul class="perks__list">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <span class="perks__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        <h3>{{ block.settings.title }}</h3>
+        <div class="perks__text">{{ block.settings.text }}</div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Why us",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "[ Why LBVP ]" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Point",
+      "limit": 4,
+      "settings": [
+        { "type": "inline_richtext", "id": "title", "label": "Title", "info": "Italic words show in the accent colour.", "default": "Relaxed, <em>unisex</em> fit" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every shirt is cut roomy and made to be worn by anyone.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "LBVP Why us",
+      "blocks": [
+        { "type": "perk", "settings": { "title": "Relaxed, <em>unisex</em> fit", "text": "<p>Every shirt is cut roomy and made to be worn by anyone.</p>" } },
+        { "type": "perk", "settings": { "title": "Made in <em>Surat</em>", "text": "<p>A Surat-born label, headquartered in Katargam.</p>" } },
+        { "type": "perk", "settings": { "title": "Made on <em>order</em>", "text": "<p>Selected pieces are made after you order, just for you.</p>" } },
+        { "type": "perk", "settings": { "title": "Secure <em>checkout</em>", "text": "<p>Pay safely through Shopify and track your order anytime.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

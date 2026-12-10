@@ -17,7 +17,8 @@
       "login_form_password_label": "Password",
       "login_form_error": "Wrong password!",
       "admin_link_html": "Are you the store owner? <a href=\"/admin\">Log in here</a>"
-    }
+    },
+    "announcements": "Announcements"
   },
   "accessibility": {
     "skip_to_text": "Skip to content",
@@ -39,7 +40,12 @@
       "tax_included": "Tax included.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
       "view": "View",
-      "you_may_like": "You may also like"
+      "you_may_like": "You may also like",
+      "quick_add": "Quick add",
+      "add_size": "Add {{ title }}, size {{ size }}, to bag",
+      "size_sold_out": "Size {{ size }} sold out",
+      "only_left": "Only {{ size }} left",
+      "added": "Added"
     }
   },
   "collections": {
@@ -195,6 +201,14 @@
       "expires_on": "Expires on {{ expires_on }}",
       "shop_link": "Shop now",
       "print": "Print"
+    }
+  },
+  "sections": {
+    "categories": {
+      "styles": {
+        "one": "{{ count }} style",
+        "other": "{{ count }} styles"
+      }
     }
   }
 }
