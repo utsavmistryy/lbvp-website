@@ -4,7 +4,7 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const cfg = window.LBVP || {};
   const design = !!(window.Shopify && Shopify.designMode);
-  const isTouch = matchMedia('(hover: none)').matches;
+  const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
@@ -227,6 +227,23 @@
         el.addEventListener('mouseenter', h); return h;
       });
       return () => { st.kill(); items.forEach((el, i) => el.removeEventListener('mouseenter', handlers[i])); };
+    });
+    // Mobile: pin the lookbook and move through the products one by one as you scroll down
+    mm.add('(max-width: 720px)', () => {
+      const track = $('.look__track', root);
+      const n = items.length;
+      if (n < 2) return;
+      const step = () => items[1].offsetLeft - items[0].offsetLeft;
+      const tw = gsap.to(track, {
+        x: () => -(n - 1) * step(), ease: 'none',
+        scrollTrigger: {
+          trigger: pin, start: 'top top', end: () => '+=' + innerHeight * (n - 1) * 0.7,
+          pin: true, scrub: 0.5, invalidateOnRefresh: true,
+          snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.5 }, ease: 'power1.inOut' },
+          onUpdate: (s) => setActive(Math.round(s.progress * (n - 1))),
+        },
+      });
+      return () => { tw.scrollTrigger.kill(); tw.kill(); gsap.set(track, { x: 0 }); };
     });
     const tw = reduce ? null : gsap.from($$('.look__title, .look__head .label', root), { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: root, start: 'top 80%' } });
     return () => { mm.revert(); tw && tw.scrollTrigger && tw.scrollTrigger.kill(); };

@@ -3,7 +3,7 @@
   gsap.registerPlugin(ScrollTrigger);
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const isTouch = matchMedia('(hover: none)').matches;
+  const isTouch = matchMedia('(hover: none), (pointer: coarse)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Smooth scroll ---------- */
@@ -226,6 +226,21 @@
       lenis.scrollTo(st.start + (st.end - st.start) * ((i + 0.5) / lookItems.length), { duration: 1 });
     }));
     return () => st.kill();
+  });
+  // Mobile: pin the lookbook and move through the shirts one by one as you scroll down
+  mm.add('(max-width: 720px)', () => {
+    const n = lookItems.length;
+    const step = () => lookItems[1].offsetLeft - lookItems[0].offsetLeft;
+    const tw = gsap.to(track, {
+      x: () => -(n - 1) * step(), ease: 'none',
+      scrollTrigger: {
+        trigger: '#lookPin', start: 'top top', end: () => '+=' + innerHeight * (n - 1) * 0.7,
+        pin: true, scrub: 0.5, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.5 }, ease: 'power1.inOut' },
+        onUpdate: (s) => setActive(Math.round(s.progress * (n - 1))),
+      },
+    });
+    return () => { tw.scrollTrigger.kill(); tw.kill(); gsap.set(track, { x: 0 }); };
   });
 
   gsap.from('.look__title, .shop__title, .look__head .label', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '#look', start: 'top 80%' } });

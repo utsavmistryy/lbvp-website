@@ -67,7 +67,7 @@ body::after {
 .cursor.is-label { width: 86px; height: 86px; margin: -43px 0 0 -43px; }
 .cursor__label { font-size: 12px; color: var(--ink); opacity: 0; transition: opacity .2s; white-space: nowrap; }
 .cursor.is-label .cursor__label { opacity: 1; }
-@media (hover: none) { .cursor, .preview { display: none !important; } }
+@media (hover: none), (pointer: coarse) { .cursor, .preview { display: none !important; } }
 
 .preview {
   position: fixed; top: 0; left: 0; z-index: 50; pointer-events: none;
@@ -347,8 +347,10 @@ body.menu-open .menu { clip-path: circle(150% at calc(100% - 40px) 34px); }
   .hero__squiggle { stroke-width: 50; inset: 20% -20% 20%; width: 140%; }
   .cats__row a { padding-left: calc(var(--pad) + var(--i) * 3vw); font-size: 11vw; }
   .about__inner .label { margin-left: 0; }
-  .look__pin { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .look__track { height: 70vh; gap: 12px; width: max-content; }
+  .look__pin { height: 100svh; overflow: hidden; align-items: center; }
+  .look__track { height: min(72svh, 135vw); gap: 12px; width: max-content; padding: 0 11vw; will-change: transform; }
+  .look__item { transition: transform .5s var(--ease), opacity .5s var(--ease); }
+  .look__item:not(.is-active) { transform: scale(.9); opacity: .55; }
   .look__item, .look__item.is-active { width: 78vw; scroll-snap-align: center; border: 0; }
   .look__media, .look__item .look__media { inset: 0; clip-path: none; }
   .look__media img { transform: none; }
