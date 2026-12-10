@@ -126,7 +126,7 @@ body.menu-open .menu { clip-path: circle(150% at calc(100% - 40px) 34px); }
 }
 .hero__squiggle {
   position: absolute; inset: 6% 4% 10%; width: 92%; height: 84%; z-index: 0;
-  fill: none; stroke: var(--accent); stroke-width: 70; stroke-linecap: round; stroke-linejoin: round;
+  fill: none; stroke: var(--accent); stroke-width: 46; stroke-linecap: round; stroke-linejoin: round;
 }
 .hero__side {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
@@ -346,7 +346,7 @@ body.menu-open .menu { clip-path: circle(150% at calc(100% - 40px) 34px); }
   .header__burger { display: block; }
   .strip { display: none; }
   .hero__side { display: none; }
-  .hero__squiggle { stroke-width: 50; inset: 20% -20% 20%; width: 140%; }
+  .hero__squiggle { stroke-width: 54; inset: 24% 3% 30%; width: 94%; height: 46%; }
   .cats__row a { padding-left: calc(var(--pad) + var(--i) * 3vw); font-size: 11vw; }
   .about__inner .label { margin-left: 0; }
   .look__pin { height: 100svh; overflow: hidden; align-items: center; }

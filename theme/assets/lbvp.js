@@ -243,7 +243,7 @@
           onUpdate: (s) => setActive(Math.round(s.progress * (n - 1))),
         },
       });
-      return () => { tw.scrollTrigger.kill(); tw.kill(); gsap.set(track, { x: 0 }); };
+      return () => { tw.scrollTrigger?.kill(); tw.kill(); gsap.set(track, { x: 0 }); };
     });
     const tw = reduce ? null : gsap.from($$('.look__title, .look__head .label', root), { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: root, start: 'top 80%' } });
     return () => { mm.revert(); tw && tw.scrollTrigger && tw.scrollTrigger.kill(); };
