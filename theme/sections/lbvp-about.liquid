@@ -1,0 +1,27 @@
+<section class="about" data-section-type="about" data-section-id="{{ section.id }}">
+  {%- if section.settings.show_dots -%}<canvas class="about__dots"></canvas>{%- endif -%}
+  <div class="about__inner">
+    {%- if section.settings.label != blank -%}<p class="label">{{ section.settings.label }}</p>{%- endif -%}
+    <p class="about__text">{{ section.settings.text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn">
+        <span class="btn__dot"></span><span>{{ section.settings.button_label }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP About",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "[ Who we are ]" },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "info": "Italic words appear in the serif accent font. Words light up as visitors scroll.", "default": "A Surat-born label with one obsession: shirts that <em>say something.</em> We print bold, cut clean and stitch every piece to be worn loud — from first coffee to last call. No basics, no boring." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_dots", "label": "Show interactive dots", "default": true }
+  ],
+  "presets": [{ "name": "LBVP About" }]
+}
+{% endschema %}

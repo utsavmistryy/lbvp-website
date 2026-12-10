@@ -1,0 +1,27 @@
+{%- paginate blog.articles by 9 -%}
+<section class="page-pad">
+  <h1 class="page-title">{{ blog.title | escape }}</h1>
+  <div class="colgrid">
+    {%- for article in blog.articles -%}
+      <a class="colcard" href="{{ article.url }}">
+        <div class="card__media">
+          {%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: article.title }}{%- endif -%}
+        </div>
+        <p class="label">{{ article.published_at | date: format: 'date' }}</p>
+        <span class="colcard__title">{{ article.title | escape }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}
+    <nav class="pager">
+      {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">← {{ 'general.previous' | t }}</a>{%- endif -%}
+      <span class="is-current">{{ paginate.current_page }} / {{ paginate.pages }}</span>
+      {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }} →</a>{%- endif -%}
+    </nav>
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Blog posts", "settings": [] }
+{% endschema %}

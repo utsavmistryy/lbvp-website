@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_ink }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- endif -%}
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  {% render 'meta-tags' %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: {{ settings.color_ink }};
+      --ink-2: {{ settings.color_ink | color_lighten: 4 }};
+      --cream: {{ settings.color_cream }};
+      --cream-2: {{ settings.color_cream | color_darken: 6 }};
+      --accent: {{ settings.color_accent }};
+      --lilac: {{ settings.color_lilac }};
+      --lemon: {{ settings.color_lemon }};
+    }
+  </style>
+  {{ 'lbvp.css' | asset_url | stylesheet_tag }}
+
+  <script>
+    window.LBVP = {
+      routes: { cart_add_url: '{{ routes.cart_add_url }}', cart_change_url: '{{ routes.cart_change_url }}', cart_url: '{{ routes.cart_url }}' },
+      strings: { addToCart: {{ 'products.product.add_to_cart' | t | json }}, soldOut: {{ 'products.product.sold_out' | t | json }}, unavailable: {{ 'products.product.unavailable' | t | json }} },
+      loader: {{ settings.show_loader | json }},
+      smooth: {{ settings.smooth_scroll | json }},
+      cursor: {{ settings.custom_cursor | json }},
+      cartDrawer: {{ settings.cart_drawer | json }}
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="{{ 'lbvp.js' | asset_url }}" defer></script>
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name }}{% if template.name == 'index' %} is-home{% else %} is-light{% endif %}{% if settings.show_loader and template.name == 'index' %} is-loading{% endif %}">
+  <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
+
+  {%- if settings.show_loader and template.name == 'index' -%}
+    <div class="loader" id="loader" aria-hidden="true">
+      <svg class="loader__blob" viewBox="0 0 120 60">
+        <path class="loader__drop loader__drop--a" d="M20 34c6-9 18-12 22-6s-6 14-15 14-11-2-7-8z" />
+        <path class="loader__drop loader__drop--b" d="M62 26c10-6 28-4 30 4s-10 14-22 13-16-11-8-17z" />
+      </svg>
+      <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    </div>
+  {%- endif -%}
+
+  {%- if settings.custom_cursor -%}
+    <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+    <div class="preview" id="preview"><img alt=""></div>
+  {%- endif -%}
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% section 'cart-drawer' %}
+</body>
+</html>

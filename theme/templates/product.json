@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "price": { "type": "price" },
+        "buy": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true } },
+        "desc": { "type": "description" },
+        "ship": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Ships from Surat. See our shipping and refund policies for details.</p>" } }
+      },
+      "block_order": ["title", "price", "buy", "desc", "ship"]
+    },
+    "recs": { "type": "product-recommendations", "settings": { "heading": "You may", "accent": "also like.", "limit": 4 } }
+  },
+  "order": ["main", "recs"]
+}

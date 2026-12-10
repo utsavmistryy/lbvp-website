@@ -1,0 +1,13 @@
+{%- comment -%}
+  Renders a product or variant price.
+  Accepts: product (required), variant (optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign compare = target.compare_at_price
+  assign price = target.price
+-%}
+<span class="price{% if compare > price %} price--sale{% endif %}" data-price>
+  {%- if compare > price -%}<s>{{ compare | money }}</s> {% endif -%}
+  <span>{{ price | money }}</span>
+</span>

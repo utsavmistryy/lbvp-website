@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LBVP — Label by VP · Shirts with a point of view</title>
+  <meta name="claude:search" content="Homepage design preview for LBVP, a clothing label selling printed shirts and trousers. Visitors scroll through a dark hero of floating draggable product photos over a red squiggle, category rows, a pinned lookbook, a filterable product grid and a fanned-photo footer. Animated, editorial streetwear storefront in espresso, cream and chilli red." />
+  <meta name="description" content="LBVP is a Surat-born label making loud printed shirts and clean-cut trousers. Shop new arrivals, best sellers and made-on-order pieces." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__blob" viewBox="0 0 120 60">
+      <path class="loader__drop loader__drop--a" d="M20 34c6-9 18-12 22-6s-6 14-15 14-11-2-7-8z" />
+      <path class="loader__drop loader__drop--b" d="M62 26c10-6 28-4 30 4s-10 14-22 13-16-11-8-17z" />
+    </svg>
+    <div class="loader__count"><span id="loaderCount">0</span>%</div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="preview" id="preview"><img alt="" /></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a href="#top" class="header__logo" aria-label="LBVP home">
+      <img src="img/logo.png" alt="LBVP" />
+    </a>
+    <nav class="header__nav">
+      <a href="https://www.labelbyvp.com/collections/frontpage" data-hover>Shirts</a>
+      <a href="https://www.labelbyvp.com/collections/pants" data-hover>Pants</a>
+      <a href="https://www.labelbyvp.com/collections/made-on-order" data-hover>Made On Order</a>
+      <a href="https://www.labelbyvp.com/collections/on-sale" data-hover>On Sale</a>
+      <a href="https://www.labelbyvp.com/cart" class="header__cta" data-hover>Cart <span class="header__dot"></span></a>
+    </nav>
+    <button class="header__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <a href="https://www.labelbyvp.com/collections/frontpage">Shirts</a>
+    <a href="https://www.labelbyvp.com/collections/pants">Pants</a>
+    <a href="https://www.labelbyvp.com/collections/made-on-order"><em>Made</em> On Order</a>
+    <a href="https://www.labelbyvp.com/collections/on-sale">On Sale</a>
+    <a href="https://www.labelbyvp.com/cart">Cart</a>
+  </div>
+
+  <!-- ============ TOP STRIP ============ -->
+  <div class="strip" id="strip">
+    <span>Shirts. Trousers.<br />Attitude.</span>
+    <i class="strip__line"></i>
+    <span>[ Made in Surat, India ]</span>
+    <i class="strip__line"></i>
+    <span>2026</span>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <svg class="hero__squiggle" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path id="squiggle" d="M120 420c40-160 180-220 260-150s-40 220 60 240 140-200 260-230 200 40 180 140-160 120-120 40 160-180 260-120 80 160 60 220" />
+      </svg>
+
+      <div class="hero__side hero__side--l">label<br />by vp<span class="hero__tm">™</span></div>
+      <div class="hero__side hero__side--r">loud<br />shirts.</div>
+
+      <div class="hero__stage" id="heroStage"><!-- floating cards injected --></div>
+
+      <h1 class="hero__title">
+        <span class="line"><span>Shirts with a</span></span>
+        <span class="line"><span><em>point of view.</em></span></span>
+      </h1>
+
+      <div class="hero__scroll">scroll <i></i></div>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="cats" id="cats">
+      <ul class="cats__list">
+        <li class="cats__row" style="--i:0">
+          <a href="https://www.labelbyvp.com/collections/frontpage" data-preview="mirchi,heat-wave,69">
+            <span class="cats__num">(01)</span>
+            <span class="cats__title">Printed <em>Shirts</em></span>
+          </a>
+        </li>
+        <li class="cats__row" style="--i:1">
+          <a href="https://www.labelbyvp.com/collections/pants" data-preview="noir-classic-trouser-9hnag,classic-white-trouser,espresso-ease-trouser-nioqo">
+            <span class="cats__num">(02)</span>
+            <span class="cats__title"><u>Trousers</u></span>
+          </a>
+        </li>
+        <li class="cats__row" style="--i:2">
+          <a href="https://www.labelbyvp.com/collections/made-on-order" data-preview="classic-grey-trouser,noir-classic-trouser-9hnag">
+            <span class="cats__num">(03)</span>
+            <span class="cats__title">Made on <em>Order</em></span>
+          </a>
+        </li>
+        <li class="cats__row" style="--i:3">
+          <a href="https://www.labelbyvp.com/collections/frontpage" data-preview="breeze,pebble,kat-kat-1">
+            <span class="cats__num">(04)</span>
+            <span class="cats__title">New <em>Arrivals</em></span>
+          </a>
+        </li>
+        <li class="cats__row" style="--i:4">
+          <a href="https://www.labelbyvp.com/collections/on-sale" data-preview="moonflower,juicebox,botanical">
+            <span class="cats__num">(05)</span>
+            <span class="cats__title">On <u>Sale</u></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about">
+      <canvas class="about__dots" id="dots"></canvas>
+      <div class="about__inner">
+        <p class="label">[ Who we are ]</p>
+        <p class="about__text" id="aboutText">
+          A Surat-born label with one obsession: shirts that <em>say something.</em>
+          We print bold, cut clean and stitch every piece to be worn loud — from first coffee to last call.
+          No basics, no <u>boring.</u>
+        </p>
+        <a href="https://www.labelbyvp.com/collections/all" class="btn" data-hover>
+          <span class="btn__dot"></span><span>Shop the collection</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LOOKBOOK (pinned accordion) ============ -->
+    <section class="look" id="look">
+      <div class="look__head">
+        <p class="label">[ The lookbook ]</p>
+        <h2 class="look__title">Worn <em>loud.</em></h2>
+      </div>
+      <div class="look__pin" id="lookPin">
+        <div class="look__track" id="lookTrack"><!-- injected --></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee"></div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="shop" id="shop">
+      <div class="shop__head">
+        <div>
+          <p class="label">[ The drop ]</p>
+          <h2 class="shop__title">Fresh off <em>the press.</em></h2>
+        </div>
+        <div class="shop__tabs" id="tabs" role="tablist">
+          <button class="is-active" data-filter="New Arrival">New Arrivals</button>
+          <button data-filter="Best Seller">Best Sellers</button>
+          <button data-filter="Sale">On Sale</button>
+          <button data-filter="Trouser">Trousers</button>
+        </div>
+      </div>
+      <div class="shop__grid" id="grid"><!-- injected --></div>
+      <div class="shop__more">
+        <a href="https://www.labelbyvp.com/collections/all" class="btn btn--dark" data-hover><span class="btn__dot"></span><span>View everything</span></a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="cta">
+      <div class="cta__stickers" id="stickers">
+        <div class="sticker sticker--star" data-depth="0.6">NEW<br />DROP</div>
+        <div class="sticker sticker--pill" data-depth="0.3">Rs. 1,099</div>
+        <div class="sticker sticker--tag" data-depth="0.8">made in<br />surat ✶</div>
+        <div class="sticker sticker--photo" data-depth="0.5"><img data-src="lucky-star" alt="" /></div>
+        <div class="sticker sticker--photo sticker--photo2" data-depth="0.9"><img data-src="miami-vice" alt="" /></div>
+        <div class="sticker sticker--blob" data-depth="0.4"></div>
+      </div>
+      <h2 class="cta__title">
+        <span class="line"><span>Let's make</span></span>
+        <span class="line"><span>something</span></span>
+        <span class="line"><span>worth <em>wearing.</em></span></span>
+      </h2>
+      <a href="https://www.labelbyvp.com/collections/made-on-order" class="cta__pill" data-hover>
+        <span class="cta__pill-media"><img data-src="classic-white-trouser" alt="" /></span>
+        <span>Your fit starts here — <em>made on order</em></span>
+        <span class="cta__arrow">→</span>
+      </a>
+
+      <form class="news" action="https://www.labelbyvp.com/contact#contact_form" method="post" target="_blank">
+        <input type="hidden" name="form_type" value="customer" />
+        <input type="hidden" name="contact[tags]" value="newsletter" />
+        <div class="news__badge">✶</div>
+        <p class="news__copy"><strong>First dibs on every LBVP drop</strong><br />straight to your inbox.</p>
+        <label class="news__field">
+          <input type="email" name="contact[email]" placeholder="Your email" required />
+          <button type="submit" aria-label="Subscribe">→</button>
+        </label>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="footer">
+    <svg class="footer__wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40V20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 T 1260 20 T 1320 20 T 1380 20 T 1440 20 V40Z" />
+    </svg>
+    <div class="strip strip--footer">
+      <span>LBVP<br />Label by VP</span>
+      <i class="strip__line"></i>
+      <span>[ From Surat to everywhere ]</span>
+      <i class="strip__line"></i>
+      <span>2026</span>
+    </div>
+
+    <div class="fan" id="fan"><!-- injected --></div>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="img/logo.png" alt="LBVP" />
+        <p>Loud prints. Clean cuts.<br />Made in Surat, India.</p>
+      </div>
+      <div>
+        <p class="label">Shop</p>
+        <a href="https://www.labelbyvp.com/collections/frontpage">Shirts</a>
+        <a href="https://www.labelbyvp.com/collections/pants">Pants</a>
+        <a href="https://www.labelbyvp.com/collections/made-on-order">Made On Order</a>
+        <a href="https://www.labelbyvp.com/collections/on-sale">On Sale</a>
+        <a href="https://www.labelbyvp.com/apps/track-order">Track Your Order</a>
+      </div>
+      <div>
+        <p class="label">Legal</p>
+        <a href="https://www.labelbyvp.com/policies/terms-of-service">Terms of Service</a>
+        <a href="https://www.labelbyvp.com/policies/shipping-policy">Shipping Policy</a>
+        <a href="https://www.labelbyvp.com/policies/refund-policy">Refund Policy</a>
+        <a href="https://www.labelbyvp.com/policies/privacy-policy">Privacy Policy</a>
+      </div>
+      <div>
+        <p class="label">Headquarters</p>
+        <p>212, Ranchhodji Park 2,<br />Near Rashi Circle, Katargam,<br />Surat — 395004</p>
+        <a href="mailto:labelbyvp@gmail.com">labelbyvp@gmail.com</a>
+        <a href="https://wa.me/917045632121">+91 70456 32121</a>
+        <a href="https://www.instagram.com/labelbyvp" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026, LBVP</span>
+      <span>Shirts with a point of view</span>
+    </div>
+    <div class="footer__giant" aria-hidden="true">LBVP</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

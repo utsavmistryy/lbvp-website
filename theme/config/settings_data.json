@@ -1,0 +1,19 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_ink": "#22140e",
+      "color_cream": "#f5f2ea",
+      "color_accent": "#ff4d2e",
+      "color_lilac": "#b9a8ff",
+      "color_lemon": "#f2e35b",
+      "show_loader": true,
+      "smooth_scroll": true,
+      "custom_cursor": true,
+      "social_instagram": "https://www.instagram.com/labelbyvp",
+      "social_whatsapp": "https://wa.me/917045632121",
+      "cart_drawer": true,
+      "cart_note": true
+    }
+  }
+}

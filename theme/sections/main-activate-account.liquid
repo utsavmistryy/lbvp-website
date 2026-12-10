@@ -1,0 +1,15 @@
+<section class="page-pad auth">
+  <h1 class="page-title">{{ 'customer.activate.title' | t }}</h1>
+  <p>{{ 'customer.activate.subtext' | t }}</p>
+  {%- form 'activate_customer_password', class: 'form' -%}
+    {%- if form.errors -%}<div class="form__err">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="field"><span class="label">{{ 'customer.activate.password' | t }}</span><input type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <label class="field"><span class="label">{{ 'customer.activate.password_confirm' | t }}</span><input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+    <button class="btn"><span class="btn__dot"></span><span>{{ 'customer.activate.submit' | t }}</span></button>
+    <button class="btn btn--ghost" name="decline">{{ 'customer.activate.decline' | t }}</button>
+  {%- endform -%}
+</section>
+
+{% schema %}
+{ "name": "Activate account", "settings": [] }
+{% endschema %}

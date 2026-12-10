@@ -1,0 +1,71 @@
+{%- assign s = section.settings -%}
+<section class="cta" data-section-type="cta" data-section-id="{{ section.id }}">
+  <div class="cta__stickers">
+    {%- if s.star_text != blank -%}<div class="sticker sticker--star" data-depth="0.6">{{ s.star_text | newline_to_br }}</div>{%- endif -%}
+    {%- if s.pill_text != blank -%}<div class="sticker sticker--pill" data-depth="0.3">{{ s.pill_text }}</div>{%- endif -%}
+    {%- if s.tag_text != blank -%}<div class="sticker sticker--tag" data-depth="0.8">{{ s.tag_text | newline_to_br }}</div>{%- endif -%}
+    {%- if s.photo_1.featured_media -%}<div class="sticker sticker--photo" data-depth="0.5">{{ s.photo_1.featured_media | image_url: width: 400 | image_tag: loading: 'lazy', alt: '' }}</div>{%- endif -%}
+    {%- if s.photo_2.featured_media -%}<div class="sticker sticker--photo sticker--photo2" data-depth="0.9">{{ s.photo_2.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}</div>{%- endif -%}
+    <div class="sticker sticker--blob" data-depth="0.4"></div>
+  </div>
+
+  <h2 class="cta__title">
+    <span class="line"><span>{{ s.line_1 }}</span></span>
+    <span class="line"><span>{{ s.line_2 }}</span></span>
+    <span class="line"><span>{{ s.line_3 }} <em>{{ s.accent }}</em></span></span>
+  </h2>
+
+  {%- if s.button_label != blank -%}
+    <a href="{{ s.button_link | default: routes.all_products_collection_url }}" class="cta__pill">
+      {%- if s.button_product.featured_media -%}
+        <span class="cta__pill-media">{{ s.button_product.featured_media | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</span>
+      {%- endif -%}
+      <span>{{ s.button_label }}</span>
+      <span class="cta__arrow">→</span>
+    </a>
+  {%- endif -%}
+
+  {%- if s.show_newsletter -%}
+    {%- form 'customer', id: 'CtaNewsletter', class: 'news' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="news__badge">✶</div>
+      <p class="news__copy">{{ s.newsletter_text }}</p>
+      {%- if form.posted_successfully? -%}
+        <p class="news__ok">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <label class="news__field">
+          <input type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email" aria-label="{{ 'newsletter.placeholder' | t }}">
+          <button type="submit" aria-label="{{ 'newsletter.submit' | t }}">→</button>
+        </label>
+        {%- if form.errors -%}<p class="news__err">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Call to action",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "Line 1", "default": "Let's make" },
+    { "type": "text", "id": "line_2", "label": "Line 2", "default": "something" },
+    { "type": "text", "id": "line_3", "label": "Line 3", "default": "worth" },
+    { "type": "text", "id": "accent", "label": "Accent (italic)", "default": "wearing." },
+    { "type": "header", "content": "Button" },
+    { "type": "inline_richtext", "id": "button_label", "label": "Label", "default": "Your fit starts here — <em>made on order</em>" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "product", "id": "button_product", "label": "Thumbnail product" },
+    { "type": "header", "content": "Stickers" },
+    { "type": "textarea", "id": "star_text", "label": "Star sticker", "default": "NEW\nDROP" },
+    { "type": "text", "id": "pill_text", "label": "Pill sticker", "default": "Rs. 1,099" },
+    { "type": "textarea", "id": "tag_text", "label": "Tag sticker", "default": "made in\nsurat ✶" },
+    { "type": "product", "id": "photo_1", "label": "Photo sticker 1" },
+    { "type": "product", "id": "photo_2", "label": "Photo sticker 2" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "inline_richtext", "id": "newsletter_text", "label": "Text", "default": "<strong>First dibs on every LBVP drop</strong> — straight to your inbox." }
+  ],
+  "presets": [{ "name": "LBVP Call to action" }]
+}
+{% endschema %}

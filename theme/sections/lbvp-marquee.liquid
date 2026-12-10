@@ -1,0 +1,41 @@
+<section class="marquee" aria-hidden="true" data-section-type="marquee" data-section-id="{{ section.id }}">
+  <div class="marquee__track">
+    {%- capture chunk -%}
+      {%- for block in section.blocks -%}
+        {%- case block.settings.style -%}
+          {%- when 'bold' -%}<b>{{ block.settings.text }}</b>
+          {%- when 'italic' -%}<em>{{ block.settings.text }}</em>
+          {%- else -%}<span>{{ block.settings.text }}</span>
+        {%- endcase -%}<i>✶</i>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- for i in (1..4) -%}{{ chunk }}{%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Marquee",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "word",
+      "name": "Word",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "New arrival" },
+        { "type": "select", "id": "style", "label": "Style", "default": "regular", "options": [
+          { "value": "regular", "label": "Regular" },
+          { "value": "bold", "label": "Bold caps" },
+          { "value": "italic", "label": "Serif italic" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "LBVP Marquee", "blocks": [
+    { "type": "word", "settings": { "text": "New arrival", "style": "bold" } },
+    { "type": "word", "settings": { "text": "made on order", "style": "italic" } },
+    { "type": "word", "settings": { "text": "Best sellers", "style": "regular" } }
+  ] }]
+}
+{% endschema %}

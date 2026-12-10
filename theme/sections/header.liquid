@@ -1,0 +1,61 @@
+<header class="header" id="header">
+  <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name }}">
+    {%- if section.settings.logo != blank -%}
+      {%- assign logo_style = 'height:' | append: section.settings.logo_height | append: 'px;width:auto' -%}
+      {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, style: logo_style }}
+    {%- else -%}
+      <span class="header__wordmark">{{ shop.name }}</span>
+    {%- endif -%}
+  </a>
+  <nav class="header__nav" aria-label="Main">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+    <a href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{{ 'general.search' | t }}</a>
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'general.account' | t }}</a>
+    {%- endif -%}
+    <a href="{{ routes.cart_url }}" class="header__cta" data-cart-open>{{ 'general.cart' | t }} <span class="header__count" data-cart-count>{{ cart.item_count }}</span></a>
+  </nav>
+  <div class="header__mobile">
+    <a href="{{ routes.cart_url }}" class="header__cta" data-cart-open><span class="header__count" data-cart-count>{{ cart.item_count }}</span></a>
+    <button class="header__burger" id="burger" aria-label="{{ 'general.menu' | t }}" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  {%- for link in section.settings.menu.links -%}
+    <a href="{{ link.url }}">{{ link.title | escape }}</a>
+  {%- endfor -%}
+  <a href="{{ routes.search_url }}"><em>{{ 'general.search' | t }}</em></a>
+  {%- if shop.customer_accounts_enabled -%}
+    <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.show_strip and template.name == 'index' -%}
+  <div class="strip" id="strip">
+    <span>{{ section.settings.strip_left | newline_to_br }}</span>
+    <i class="strip__line"></i>
+    <span>{{ section.settings.strip_center }}</span>
+    <i class="strip__line"></i>
+    <span>{{ 'now' | date: '%Y' }}</span>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown in white over a blend effect; a dark logo on a transparent background works best." },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 14, "max": 48, "step": 1, "unit": "px", "default": 22 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "header", "content": "Homepage info strip" },
+    { "type": "checkbox", "id": "show_strip", "label": "Show strip after hero", "default": true },
+    { "type": "textarea", "id": "strip_left", "label": "Left text", "default": "Shirts. Trousers.\nAttitude." },
+    { "type": "text", "id": "strip_center", "label": "Center text", "default": "[ Made in Surat, India ]" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "hero": {
+      "type": "lbvp-hero",
+      "blocks": {
+        "p_mirchi": { "type": "product", "settings": { "product": "mirchi", "featured": true, "caption": "new.", "x": 50, "y": 47, "width": 17, "rotation": -3, "depth": 0.3 } },
+        "p_heat": { "type": "product", "settings": { "product": "heat-wave", "x": 14, "y": 22, "width": 11, "rotation": -14, "depth": 0.7 } },
+        "p_69": { "type": "product", "settings": { "product": "69", "x": 28, "y": 64, "width": 9.5, "rotation": 9, "depth": 0.9 } },
+        "p_breeze": { "type": "product", "settings": { "product": "breeze", "x": 73, "y": 24, "width": 10, "rotation": 11, "depth": 0.6 } },
+        "p_kat": { "type": "product", "settings": { "product": "kat-kat-1", "x": 84, "y": 66, "width": 11.5, "rotation": -8, "depth": 1.0 } },
+        "p_diva": { "type": "product", "settings": { "product": "sunny-diva", "x": 64, "y": 76, "width": 8, "rotation": 6, "depth": 1.3 } },
+        "s_star": { "type": "sticker", "settings": { "text": "New\ndrop", "style": "star", "x": 36, "y": 26, "width": 7.5, "rotation": -10, "depth": 1.5 } },
+        "s_pill": { "type": "sticker", "settings": { "text": "Rs. 1,099", "style": "pill", "x": 63, "y": 14, "width": 9, "rotation": 8, "depth": 1.2 } },
+        "s_tag": { "type": "sticker", "settings": { "text": "made in\nsurat ✶", "style": "tag", "x": 20, "y": 46, "width": 7, "rotation": -6, "depth": 1.1 } }
+      },
+      "block_order": ["p_mirchi", "p_heat", "p_69", "p_breeze", "p_kat", "p_diva", "s_star", "s_pill", "s_tag"],
+      "settings": { "title_1": "Shirts with a", "title_2": "point of view.", "side_left": "label\nby vp™", "side_right": "loud\nshirts.", "show_squiggle": true }
+    },
+    "categories": {
+      "type": "lbvp-categories",
+      "blocks": {
+        "r1": { "type": "row", "settings": { "collection": "frontpage", "title": "Printed", "accent": "Shirts", "accent_style": "italic" } },
+        "r2": { "type": "row", "settings": { "collection": "pants", "title": "", "accent": "Trousers", "accent_style": "underline" } },
+        "r3": { "type": "row", "settings": { "collection": "made-on-order", "title": "Made on", "accent": "Order", "accent_style": "italic" } },
+        "r4": { "type": "row", "settings": { "collection": "on-sale", "title": "On", "accent": "Sale", "accent_style": "underline" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"],
+      "settings": {}
+    },
+    "about": {
+      "type": "lbvp-about",
+      "settings": {
+        "label": "[ Who we are ]",
+        "text": "A Surat-born label with one obsession: shirts that <em>say something.</em> We print bold, cut clean and stitch every piece to be worn loud — from first coffee to last call. No basics, no boring.",
+        "button_label": "Shop the collection",
+        "button_link": "shopify://collections/all",
+        "show_dots": true
+      }
+    },
+    "lookbook": {
+      "type": "lbvp-lookbook",
+      "settings": {
+        "label": "[ The lookbook ]",
+        "title": "Worn",
+        "accent": "loud.",
+        "products": ["mirchi", "kat-kat-1", "fifth-avenue", "noir-wave", "miami-vice", "golden-bloom", "teddy-bear", "forever", "rusty"]
+      }
+    },
+    "marquee": {
+      "type": "lbvp-marquee",
+      "blocks": {
+        "w1": { "type": "word", "settings": { "text": "New arrival", "style": "bold" } },
+        "w2": { "type": "word", "settings": { "text": "made on order", "style": "italic" } },
+        "w3": { "type": "word", "settings": { "text": "Best sellers", "style": "regular" } },
+        "w4": { "type": "word", "settings": { "text": "Printed shirts", "style": "bold" } },
+        "w5": { "type": "word", "settings": { "text": "classic trousers", "style": "italic" } },
+        "w6": { "type": "word", "settings": { "text": "Surat, India", "style": "regular" } }
+      },
+      "block_order": ["w1", "w2", "w3", "w4", "w5", "w6"],
+      "settings": {}
+    },
+    "shop": {
+      "type": "lbvp-shop-tabs",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "collection": "frontpage", "label": "Shirts" } },
+        "t2": { "type": "tab", "settings": { "collection": "on-sale", "label": "On Sale" } },
+        "t3": { "type": "tab", "settings": { "collection": "pants", "label": "Trousers" } },
+        "t4": { "type": "tab", "settings": { "collection": "made-on-order", "label": "Made On Order" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "label": "[ The drop ]", "title": "Fresh off", "accent": "the press.", "limit": 8 }
+    },
+    "cta": {
+      "type": "lbvp-cta",
+      "settings": {
+        "line_1": "Let's make",
+        "line_2": "something",
+        "line_3": "worth",
+        "accent": "wearing.",
+        "button_label": "Your fit starts here — <em>made on order</em>",
+        "button_link": "shopify://collections/made-on-order",
+        "button_product": "classic-white-trouser",
+        "star_text": "NEW\nDROP",
+        "pill_text": "Rs. 1,099",
+        "tag_text": "made in\nsurat ✶",
+        "photo_1": "lucky-star",
+        "photo_2": "miami-vice",
+        "show_newsletter": true,
+        "newsletter_text": "<strong>First dibs on every LBVP drop</strong> — straight to your inbox."
+      }
+    }
+  },
+  "order": ["hero", "categories", "about", "lookbook", "marquee", "shop", "cta"]
+}

@@ -1,0 +1,42 @@
+<section class="look" data-section-type="lookbook" data-section-id="{{ section.id }}">
+  <div class="look__head">
+    <p class="label">{{ section.settings.label }}</p>
+    <h2 class="look__title">{{ section.settings.title }} <em>{{ section.settings.accent }}</em></h2>
+  </div>
+  <div class="look__pin">
+    <div class="look__track">
+      {%- for p in section.settings.products -%}
+        <a class="look__item{% if forloop.first %} is-active{% endif %}" href="{{ p.url }}" data-cursor="Shop">
+          <span class="look__name">{{ p.title | escape }}</span>
+          <span class="look__media">
+            {%- if p.featured_media -%}
+              {{ p.featured_media | image_url: width: 1100 | image_tag: loading: 'lazy', sizes: '(min-width: 721px) 34vw, 78vw', widths: '500, 800, 1100', alt: p.title }}
+            {%- endif -%}
+          </span>
+          <span class="look__meta">{{ p.price | money }} →</span>
+        </a>
+      {%- else -%}
+        {%- for i in (1..6) -%}
+          <div class="look__item{% if forloop.first %} is-active{% endif %}">
+            <span class="look__name">Product {{ i }}</span>
+            <span class="look__media">{{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder' }}</span>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Lookbook",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "[ The lookbook ]" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Worn" },
+    { "type": "text", "id": "accent", "label": "Accent (italic)", "default": "loud." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 10, "info": "The section pins while scrolling and opens one product at a time. 6–9 works best." }
+  ],
+  "presets": [{ "name": "LBVP Lookbook" }]
+}
+{% endschema %}

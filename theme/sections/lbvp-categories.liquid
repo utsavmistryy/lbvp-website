@@ -1,0 +1,53 @@
+<section class="cats" data-section-type="categories" data-section-id="{{ section.id }}">
+  <ul class="cats__list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        assign previews = ''
+        for p in c.products limit: 3
+          if p.featured_media
+            assign u = p.featured_media | image_url: width: 480
+            assign previews = previews | append: u | append: '|'
+          endif
+        endfor
+        assign num = forloop.index | prepend: '0' | slice: -2, 2
+      -%}
+      <li class="cats__row" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+        <a href="{{ c.url | default: routes.all_products_collection_url }}" data-preview="{{ previews }}">
+          <span class="cats__num">({{ num }})</span>
+          <span class="cats__title">
+            {{- block.settings.title -}}
+            {%- if block.settings.accent != blank -%}
+              {%- if block.settings.accent_style == 'italic' %} <em>{{ block.settings.accent }}</em>{% else %} <u>{{ block.settings.accent }}</u>{% endif -%}
+            {%- endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Category rows",
+  "tag": "div",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Hovering the row previews its first 3 products." },
+        { "type": "text", "id": "title", "label": "Text", "default": "Printed" },
+        { "type": "text", "id": "accent", "label": "Accent word", "default": "Shirts" },
+        { "type": "select", "id": "accent_style", "label": "Accent style", "default": "italic", "options": [
+          { "value": "italic", "label": "Serif italic" },
+          { "value": "underline", "label": "Underline" }
+        ] }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "LBVP Category rows", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

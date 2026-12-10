@@ -1,0 +1,48 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LBVP Loop",
+    "theme_version": "1.0.0",
+    "theme_author": "LBVP",
+    "theme_documentation_url": "https://www.labelbyvp.com",
+    "theme_support_url": "https://www.labelbyvp.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_ink", "label": "Espresso (dark)", "default": "#22140e" },
+      { "type": "color", "id": "color_cream", "label": "Cream (light)", "default": "#f5f2ea" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#ff4d2e" },
+      { "type": "color", "id": "color_lilac", "label": "Sticker lilac", "default": "#b9a8ff" },
+      { "type": "color", "id": "color_lemon", "label": "Sticker lemon", "default": "#f2e35b" }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      { "type": "checkbox", "id": "show_loader", "label": "Show loading screen on homepage", "default": true },
+      { "type": "checkbox", "id": "smooth_scroll", "label": "Smooth scrolling", "default": true },
+      { "type": "checkbox", "id": "custom_cursor", "label": "Custom cursor (desktop)", "default": true }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon image", "info": "32 x 32px .png recommended" }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram", "default": "https://www.instagram.com/labelbyvp" },
+      { "type": "text", "id": "social_whatsapp", "label": "WhatsApp link", "default": "https://wa.me/917045632121" }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "checkbox", "id": "cart_drawer", "label": "Open cart drawer after adding to cart", "default": true },
+      { "type": "checkbox", "id": "cart_note", "label": "Enable order notes", "default": true }
+    ]
+  }
+]

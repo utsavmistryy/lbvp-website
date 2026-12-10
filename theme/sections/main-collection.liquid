@@ -1,0 +1,76 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="plp page-pad" data-section-type="collection" data-section-id="{{ section.id }}">
+  <header class="plp__head">
+    <div>
+      <p class="label">[ {{ 'collections.general.items_count' | t: count: collection.products_count }} ]</p>
+      <h1 class="page-title">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="plp__desc rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    <form class="plp__sort" method="get">
+      {%- for f in collection.filters -%}{%- for v in f.active_values -%}<input type="hidden" name="{{ v.param_name }}" value="{{ v.value | escape }}">{%- endfor -%}{%- endfor -%}
+      <label class="label" for="SortBy">{{ 'collections.sorting.title' | t }}</label>
+      {%- assign sort_current = collection.sort_by | default: collection.default_sort_by -%}
+      <select id="SortBy" name="sort_by" onchange="this.form.submit()">
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value | escape }}"{% if option.value == sort_current %} selected{% endif %}>{{ option.name | escape }}</option>
+        {%- endfor -%}
+      </select>
+    </form>
+  </header>
+
+  {%- if section.settings.enable_filters and collection.filters.size > 0 -%}
+    <form class="plp__filters" method="get">
+      <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+          <details class="plp__filter">
+            <summary>{{ filter.label }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</summary>
+            <div class="plp__filter-opts">
+              {%- for v in filter.values -%}
+                <label class="chip{% if v.count == 0 and v.active == false %} is-disabled{% endif %}">
+                  <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %} onchange="this.form.submit()">
+                  <span>{{ v.label | escape }} ({{ v.count }})</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign active = false -%}
+      {%- for f in collection.filters -%}{%- if f.active_values.size > 0 -%}{%- assign active = true -%}{%- endif -%}{%- endfor -%}
+      {%- if active -%}<a class="plp__clear" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">Clear all</a>{%- endif -%}
+    </form>
+  {%- endif -%}
+
+  {%- if collection.products.size > 0 -%}
+    <div class="shop__grid">
+      {%- for p in collection.products -%}{%- render 'product-card', product: p -%}{%- endfor -%}
+    </div>
+  {%- else -%}
+    <p class="empty">{{ 'collections.general.no_matches' | t }}</p>
+  {%- endif -%}
+
+  {%- if paginate.pages > 1 -%}
+    <nav class="pager" aria-label="Pagination">
+      {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">← {{ 'general.previous' | t }}</a>{%- endif -%}
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span{% if part.title == paginate.current_page %} class="is-current"{% endif %}>{{ part.title }}</span>{%- endif -%}
+      {%- endfor -%}
+      {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }} →</a>{%- endif -%}
+    </nav>
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "checkbox", "id": "enable_filters", "label": "Enable filters", "default": true }
+  ]
+}
+{% endschema %}

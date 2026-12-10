@@ -1,0 +1,30 @@
+{%- comment -%} Line items list shared by the cart drawer and cart page. {%- endcomment -%}
+<ul class="lines">
+  {%- for item in cart.items -%}
+    <li class="line" data-line="{{ forloop.index }}">
+      <a href="{{ item.url }}" class="line__img">
+        {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.title }}{%- endif -%}
+      </a>
+      <div class="line__info">
+        <a href="{{ item.url }}" class="line__title">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant -%}<p class="label">{{ item.variant.title }}</p>{%- endunless -%}
+        {%- for p in item.properties -%}
+          {%- unless p.last == blank or p.first contains '_' -%}<p class="label">{{ p.first }}: {{ p.last }}</p>{%- endunless -%}
+        {%- endfor -%}
+        {%- if item.selling_plan_allocation -%}<p class="label">{{ item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+        <div class="line__row">
+          <div class="qty qty--sm">
+            <button type="button" data-line-change="{{ item.quantity | minus: 1 }}" aria-label="{{ 'accessibility.decrease' | t }}">−</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" data-line-change="{{ item.quantity | plus: 1 }}" aria-label="{{ 'accessibility.increase' | t }}">+</button>
+          </div>
+          <button type="button" class="line__remove" data-line-change="0">{{ 'accessibility.remove' | t }}</button>
+        </div>
+      </div>
+      <div class="line__price">
+        {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+        <span>{{ item.final_line_price | money }}</span>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

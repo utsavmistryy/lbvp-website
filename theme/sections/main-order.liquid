@@ -1,0 +1,33 @@
+<section class="page-pad account">
+  <a href="{{ routes.account_url }}" class="label">← {{ 'customer.order.back' | t }}</a>
+  <h1 class="page-title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+  {%- assign placed = order.created_at | date: format: 'date' -%}
+  <p class="label">{{ 'customer.order.placed' | t: date: placed }}</p>
+  <table class="table">
+    <thead><tr><th>{{ 'customer.order.product' | t }}</th><th>{{ 'customer.order.price' | t }}</th><th>{{ 'customer.order.quantity' | t }}</th><th>{{ 'customer.order.total' | t }}</th></tr></thead>
+    <tbody>
+      {%- for item in order.line_items -%}
+        <tr>
+          <td>{{ item.title | link_to: item.product.url }}{% if item.fulfillment %}<br><span class="label">{{ item.fulfillment.created_at | date: format: 'date' }}{% if item.fulfillment.tracking_url %} · <a href="{{ item.fulfillment.tracking_url }}">{{ item.fulfillment.tracking_company }} {{ item.fulfillment.tracking_number }}</a>{% endif %}</span>{% endif %}</td>
+          <td>{{ item.final_price | money }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.final_line_price | money }}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">{{ 'customer.order.subtotal' | t }}</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      {%- for s in order.shipping_methods -%}<tr><td colspan="3">{{ 'customer.order.shipping' | t }} ({{ s.title }})</td><td>{{ s.price | money }}</td></tr>{%- endfor -%}
+      {%- for t in order.tax_lines -%}<tr><td colspan="3">{{ 'customer.order.tax' | t }} ({{ t.title }} {{ t.rate | times: 100 }}%)</td><td>{{ t.price | money }}</td></tr>{%- endfor -%}
+      <tr><td colspan="3"><strong>{{ 'customer.order.total' | t }}</strong></td><td><strong>{{ order.total_net_amount | money_with_currency }}</strong></td></tr>
+    </tfoot>
+  </table>
+  <div class="account__grid">
+    <div><h2 class="h3">{{ 'customer.order.billing_address' | t }}</h2>{{ order.billing_address | format_address }}</div>
+    {%- if order.shipping_address -%}<div><h2 class="h3">{{ 'customer.order.shipping_address' | t }}</h2>{{ order.shipping_address | format_address }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Order", "settings": [] }
+{% endschema %}

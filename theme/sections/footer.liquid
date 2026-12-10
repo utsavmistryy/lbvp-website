@@ -1,0 +1,121 @@
+<footer class="footer" id="footer" data-section-type="footer">
+  <svg class="footer__wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40V20 Q 30 0 60 20 T 120 20 T 180 20 T 240 20 T 300 20 T 360 20 T 420 20 T 480 20 T 540 20 T 600 20 T 660 20 T 720 20 T 780 20 T 840 20 T 900 20 T 960 20 T 1020 20 T 1080 20 T 1140 20 T 1200 20 T 1260 20 T 1320 20 T 1380 20 T 1440 20 V40Z" />
+  </svg>
+
+  <div class="strip strip--footer">
+    <span>{{ shop.name }}<br>{{ section.settings.tagline }}</span>
+    <i class="strip__line"></i>
+    <span>{{ section.settings.strip_center }}</span>
+    <i class="strip__line"></i>
+    <span>{{ 'now' | date: '%Y' }}</span>
+  </div>
+
+  {%- if section.settings.fan_products.count > 0 -%}
+    {%- assign fan_count = section.settings.fan_products.count | at_most: 7 -%}
+    {%- assign mid = fan_count | minus: 1 | divided_by: 2 -%}
+    <div class="fan" id="fan">
+      {%- for p in section.settings.fan_products limit: 7 -%}
+        {%- assign k = forloop.index0 | minus: mid -%}
+        {%- assign a = k | abs -%}
+        {%- assign z = 10 | minus: a -%}
+        <a class="fan__card" href="{{ p.url }}" data-cursor="{{ p.title | escape }}" style="--k:{{ k }};--a:{{ a }};z-index:{{ z }}">
+          {%- if p.featured_media -%}
+            {{ p.featured_media | image_url: width: 520 | image_tag: loading: 'lazy', alt: p.title }}
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="footer__grid">
+    <div class="footer__brand">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        <span class="header__wordmark">{{ shop.name }}</span>
+      {%- endif -%}
+      <div class="rte">{{ section.settings.about }}</div>
+    </div>
+    {%- for i in (1..2) -%}
+      {%- liquid
+        if i == 1
+          assign m = section.settings.menu_1
+        else
+          assign m = section.settings.menu_2
+        endif
+      -%}
+      {%- if m != blank -%}
+        <div>
+          <p class="label">{{ m.title }}</p>
+          {%- for link in m.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    <div>
+      <p class="label">{{ section.settings.contact_heading }}</p>
+      <div class="rte">{{ section.settings.address }}</div>
+      {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{%- endif -%}
+      {%- if section.settings.phone != blank -%}
+        {%- assign tel = section.settings.phone | remove: ' ' | prepend: 'tel:' -%}
+        <a href="{{ settings.social_whatsapp | default: tel }}">{{ section.settings.phone }}</a>
+      {%- endif -%}
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram ↗</a>{%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_newsletter -%}
+    <div class="footer__news">
+      {%- form 'customer', id: 'FooterNewsletter', class: 'news news--dark' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="news__badge">✶</div>
+        <p class="news__copy">{{ section.settings.newsletter_text }}</p>
+        {%- if form.posted_successfully? -%}
+          <p class="news__ok">{{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          <label class="news__field">
+            <input type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">
+            <button type="submit" aria-label="{{ 'newsletter.submit' | t }}">→</button>
+          </label>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+
+  <div class="footer__bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url }}</span>
+    <ul class="footer__pay">
+      {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'icon--pay' }}</li>{%- endfor -%}
+    </ul>
+    <span>{{ section.settings.tagline }}</span>
+  </div>
+  {%- if section.settings.giant_text != blank -%}
+    <div class="footer__giant" aria-hidden="true">{{ section.settings.giant_text }}</div>
+  {%- endif -%}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Shirts with a point of view" },
+    { "type": "text", "id": "strip_center", "label": "Strip center text", "default": "[ From Surat to everywhere ]" },
+    { "type": "product_list", "id": "fan_products", "label": "Fanned products", "limit": 7, "info": "Spread apart on hover. Use 5–7." },
+    { "type": "richtext", "id": "about", "label": "Short text", "default": "<p>Loud prints. Clean cuts.</p><p>Made in Surat, India.</p>" },
+    { "type": "link_list", "id": "menu_1", "label": "First menu", "default": "main-menu" },
+    { "type": "link_list", "id": "menu_2", "label": "Second menu", "default": "footer" },
+    { "type": "header", "content": "Contact" },
+    { "type": "text", "id": "contact_heading", "label": "Heading", "default": "Headquarters" },
+    { "type": "richtext", "id": "address", "label": "Address", "default": "<p>212, Ranchhodji Park 2, Near Rashi Circle, Katargam, Surat — 395004</p>" },
+    { "type": "text", "id": "email", "label": "Email", "default": "labelbyvp@gmail.com" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+91 70456 32121" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": false },
+    { "type": "text", "id": "newsletter_text", "label": "Text", "default": "First dibs on every drop." },
+    { "type": "text", "id": "giant_text", "label": "Giant bottom text", "default": "LBVP" }
+  ]
+}
+{% endschema %}

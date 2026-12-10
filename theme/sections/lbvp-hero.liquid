@@ -1,0 +1,119 @@
+<section class="hero" id="hero" data-section-type="hero" data-section-id="{{ section.id }}">
+  {%- if section.settings.show_squiggle -%}
+    <svg class="hero__squiggle" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="hero__squiggle-path" d="M120 420c40-160 180-220 260-150s-40 220 60 240 140-200 260-230 200 40 180 140-160 120-120 40 160-180 260-120 80 160 60 220" />
+    </svg>
+  {%- endif -%}
+
+  {%- if section.settings.side_left != blank -%}<div class="hero__side hero__side--l">{{ section.settings.side_left | newline_to_br }}</div>{%- endif -%}
+  {%- if section.settings.side_right != blank -%}<div class="hero__side hero__side--r">{{ section.settings.side_right | newline_to_br }}</div>{%- endif -%}
+
+  <div class="hero__stage">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        case block.type
+          when 'product'
+            if b.featured
+              assign kind = 'hero'
+              assign h = 1.5
+            else
+              assign kind = 'photo'
+              assign h = 1.33
+            endif
+            assign mt = 0.66
+          when 'sticker'
+            assign kind = b.style
+            if kind == 'pill'
+              assign h = 0.44
+              assign mt = 0.22
+            else
+              assign h = 1
+              assign mt = 0.5
+            endif
+        endcase
+        assign style = '--x:' | append: b.x | append: ';--y:' | append: b.y | append: ';--w:' | append: b.width | append: ';--h:' | append: h | append: ';--mt:' | append: mt | append: ';--r:' | append: b.rotation | append: 'deg'
+      -%}
+      {%- if block.type == 'product' -%}
+        {%- assign p = b.product -%}
+        <a class="float float--{{ kind }}" href="{{ p.url | default: '#' }}" style="{{ style }}" data-depth="{{ b.depth }}" data-cursor="{{ 'products.product.view' | t }}" {{ block.shopify_attributes }}>
+          <div class="float__inner">
+            {%- if p.featured_media -%}
+              {%- if kind == 'hero' -%}{%- assign iw = 900 -%}{%- else -%}{%- assign iw = 520 -%}{%- endif -%}
+              {{ p.featured_media | image_url: width: iw | image_tag: alt: p.title, draggable: 'false', fetchpriority: 'high' }}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+            {%- endif -%}
+            {%- if kind == 'hero' -%}
+              <div class="float__caption"><span>{{ p.title | default: 'Product' }}</span><em>{{ b.caption }}</em></div>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- else -%}
+        <div class="float float--sticker float--{{ kind }}" style="{{ style }}" data-depth="{{ b.depth }}" {{ block.shopify_attributes }}>
+          <div class="float__inner">{{ b.text | newline_to_br }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  <h1 class="hero__title">
+    <span class="line"><span>{{ section.settings.title_1 }}</span></span>
+    <span class="line"><span><em>{{ section.settings.title_2 }}</em></span></span>
+  </h1>
+
+  <div class="hero__scroll">scroll <i></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "title_1", "label": "Headline line 1", "default": "Shirts with a" },
+    { "type": "text", "id": "title_2", "label": "Headline line 2 (italic accent)", "default": "point of view." },
+    { "type": "textarea", "id": "side_left", "label": "Left side text", "default": "label\nby vp™" },
+    { "type": "textarea", "id": "side_right", "label": "Right side text", "default": "loud\nshirts." },
+    { "type": "checkbox", "id": "show_squiggle", "label": "Show squiggle", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Floating product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "checkbox", "id": "featured", "label": "Featured (large framed card)", "default": false },
+        { "type": "text", "id": "caption", "label": "Featured caption", "default": "new." },
+        { "type": "range", "id": "x", "label": "Horizontal position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "y", "label": "Vertical position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "width", "label": "Width", "min": 4, "max": 30, "step": 0.5, "unit": "vw", "default": 10 },
+        { "type": "range", "id": "rotation", "label": "Rotation", "min": -30, "max": 30, "step": 1, "unit": "°", "default": 0 },
+        { "type": "range", "id": "depth", "label": "Parallax depth", "min": 0, "max": 2, "step": 0.1, "default": 0.8 }
+      ]
+    },
+    {
+      "type": "sticker",
+      "name": "Sticker",
+      "settings": [
+        { "type": "textarea", "id": "text", "label": "Text", "default": "NEW\nDROP" },
+        { "type": "select", "id": "style", "label": "Style", "default": "star", "options": [
+          { "value": "star", "label": "Star burst" },
+          { "value": "pill", "label": "Pill" },
+          { "value": "tag", "label": "Dashed tag" }
+        ] },
+        { "type": "range", "id": "x", "label": "Horizontal position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30 },
+        { "type": "range", "id": "y", "label": "Vertical position", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30 },
+        { "type": "range", "id": "width", "label": "Width", "min": 4, "max": 30, "step": 0.5, "unit": "vw", "default": 7.5 },
+        { "type": "range", "id": "rotation", "label": "Rotation", "min": -30, "max": 30, "step": 1, "unit": "°", "default": -8 },
+        { "type": "range", "id": "depth", "label": "Parallax depth", "min": 0, "max": 2, "step": 0.1, "default": 1.2 }
+      ]
+    }
+  ],
+  "max_blocks": 14,
+  "presets": [{ "name": "LBVP Hero", "blocks": [
+    { "type": "product", "settings": { "featured": true, "width": 17 } },
+    { "type": "sticker" }
+  ] }]
+}
+{% endschema %}

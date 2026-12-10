@@ -1,0 +1,62 @@
+<section class="shop" data-section-type="shop-tabs" data-section-id="{{ section.id }}">
+  <div class="shop__head">
+    <div>
+      <p class="label">{{ section.settings.label }}</p>
+      <h2 class="shop__title">{{ section.settings.title }} <em>{{ section.settings.accent }}</em></h2>
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="shop__tabs" role="tablist">
+        {%- for block in section.blocks -%}
+          <button role="tab" type="button" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" class="{% if forloop.first %}is-active{% endif %}" data-tab="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            {{- block.settings.label | default: block.settings.collection.title -}}
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- assign c = block.settings.collection -%}
+    <div class="shop__panel" data-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="shop__grid">
+        {%- for p in c.products limit: section.settings.limit -%}
+          {%- render 'product-card', product: p -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="card"><div class="card__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}</div><div class="card__row"><span class="card__title">Product</span></div></div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+      {%- if c != blank -%}
+        <div class="shop__more">
+          <a href="{{ c.url }}" class="btn btn--dark"><span class="btn__dot"></span><span>{{ 'general.view_all' | t }} — {{ c.title }}</span></a>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "LBVP Shop tabs",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "[ The drop ]" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Fresh off" },
+    { "type": "text", "id": "accent", "label": "Accent (italic)", "default": "the press." },
+    { "type": "range", "id": "limit", "label": "Products per tab", "min": 4, "max": 16, "step": 4, "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Tab label", "info": "Defaults to the collection title." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "LBVP Shop tabs", "blocks": [{ "type": "tab" }, { "type": "tab" }] }]
+}
+{% endschema %}

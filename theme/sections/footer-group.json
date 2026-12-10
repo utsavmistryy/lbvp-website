@@ -1,0 +1,26 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo": "shopify://shop_images/logo_main_vf.png",
+        "tagline": "Shirts with a point of view",
+        "strip_center": "[ From Surat to everywhere ]",
+        "fan_products": ["blah-blah", "pebble", "artistic", "heat-wave", "golden-bloom", "breeze", "lucky-star"],
+        "about": "<p>Loud prints. Clean cuts.</p><p>Made in Surat, India.</p>",
+        "menu_1": "main-menu",
+        "menu_2": "footer",
+        "contact_heading": "Headquarters",
+        "address": "<p>212, Ranchhodji Park 2, Near Rashi Circle, Katargam, Surat — 395004</p>",
+        "email": "labelbyvp@gmail.com",
+        "phone": "+91 70456 32121",
+        "show_newsletter": false,
+        "newsletter_text": "First dibs on every drop.",
+        "giant_text": "LBVP"
+      }
+    }
+  },
+  "order": ["footer"]
+}

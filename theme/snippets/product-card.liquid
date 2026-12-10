@@ -1,0 +1,35 @@
+{%- comment -%}
+  Product card with hover image swap.
+  Accepts: product (required), sizes (optional), lazy (optional, default true)
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign v = product.selected_or_first_available_variant
+  assign tags = product.tags | join: ',' | downcase
+-%}
+<a class="card" href="{{ product.url }}" data-cursor="{{ 'products.product.view' | t }}">
+  <div class="card__media">
+    {%- if product.available == false -%}
+      <span class="card__badge card__badge--out">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif v.compare_at_price > v.price -%}
+      {%- assign off = v.compare_at_price | minus: v.price | times: 100.0 | divided_by: v.compare_at_price | round -%}
+      <span class="card__badge">−{{ off }}%</span>
+    {%- elsif tags contains 'new arrival' -%}
+      <span class="card__badge card__badge--new">{{ 'products.product.new' | t }}</span>
+    {%- elsif tags contains 'best seller' -%}
+      <span class="card__badge card__badge--best">{{ 'products.product.best_seller' | t }}</span>
+    {%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: product.title }}
+      {%- if product.media.size > 1 -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: sizes, widths: '360, 540, 720, 900', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="card__row">
+    <span class="card__title">{{ product.title | escape }}</span>
+    <span class="card__price">{% render 'price', product: product %}</span>
+  </div>
+</a>

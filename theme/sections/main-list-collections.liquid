@@ -1,0 +1,23 @@
+<section class="page-pad">
+  <h1 class="page-title">{{ section.settings.title }}</h1>
+  <div class="colgrid">
+    {%- for c in collections -%}
+      {%- if c.products_count > 0 -%}
+        <a class="colcard" href="{{ c.url }}" data-cursor="{{ 'products.product.view' | t }}">
+          <div class="card__media">
+            {%- assign im = c.featured_image | default: c.products.first.featured_media -%}
+            {%- if im -%}{{ im | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '450, 700, 900', alt: c.title }}{%- endif -%}
+          </div>
+          <div class="card__row"><span class="colcard__title">{{ c.title }}</span><span class="label">{{ 'collections.general.items_count' | t: count: c.products_count }}</span></div>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [{ "type": "text", "id": "title", "label": "Heading", "default": "Collections" }]
+}
+{% endschema %}
